@@ -1,1 +1,1 @@
-# hyrpland
+# Omarchy-specific hyrpland dotfiles.
