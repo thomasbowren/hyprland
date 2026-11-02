@@ -108,7 +108,11 @@ hl.bind("XF86AudioPrev", hl.dsp.exec_cmd("playerctl previous"), { locked = true 
 -- Universal (macOS-style) COPY/PASTE/CUT, Omarchy-style
 -- Terminals bind CTRL+Insert/SHIFT+Insert to clipboard copy/paste (ghostty, foot, kitty, alacritty)
 hl.bind(mainMod .. " + C", hl.dsp.send_shortcut({ mods = "CTRL", key = "Insert" }), { description = "Universal Copy" })
-hl.bind(mainMod .. " + V", hl.dsp.send_shortcut({ mods = "SHIFT", key = "Insert" }), { description = "Universal Paste" })
+hl.bind(
+	mainMod .. " + V",
+	hl.dsp.send_shortcut({ mods = "SHIFT", key = "Insert" }),
+	{ description = "Universal Paste" }
+)
 hl.bind(mainMod .. " + X", hl.dsp.send_shortcut({ mods = "CTRL", key = "X" }), { description = "Universal Cut" })
 
 -- Set programs that you use
@@ -142,7 +146,11 @@ hl.bind(
 	{ description = "Private Browser" }
 )
 hl.bind(ctrlMod .. " + P", hl.dsp.exec_cmd("hyprpicker -a"), { description = "Color Picker" })
-hl.bind(shiftMod .. " + F", hl.dsp.exec_cmd("kitty" .. " -e " .. fileManager), { description = "File Manager" })
+hl.bind(
+	shiftMod .. " + F",
+	hl.dsp.exec_cmd("kitty --class kitty-" .. fileManager .. " -e " .. fileManager),
+	{ description = "File Manager" }
+)
 hl.bind(shiftMod .. " + N", hl.dsp.exec_cmd("kitty" .. " -e " .. editor), { description = "Default Editor" })
 hl.bind(ctrlMod .. " + L", hl.dsp.exec_cmd(AirDrop), { description = "AirDrop Alternative" })
 hl.bind(shiftMod .. " + M", hl.dsp.exec_cmd(music_player), { description = "Music Player" })

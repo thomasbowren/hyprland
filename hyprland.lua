@@ -166,7 +166,7 @@ require("submaps")
 require("advanced")
 
 -- Plugins
-require("plugins")
+-- require("plugins")
 
 -- For Noctalia Color templates
 require("noctalia").apply_theme()

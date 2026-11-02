@@ -51,19 +51,77 @@ hl.config({
 			size = 3,
 			passes = 2,
 			vibrancy = 0.1696,
+			-- acrylic = {
+			--      -- [0.0 - 0.25]
+			-- 	aberration = 0.025,
+			-- 	tint = colors.primary,
+			--      -- [4.0 - 256.0]
+			-- 	bulb = 48.0,
+			--      -- [0.0 - 1.0]
+			-- 	clarity = 0.82,
+			--      -- [0.0 - 48.0]
+			-- 	refraction = 24.0,
+			-- },
+			fluid_jar = {
+				color = colors.primary,
+				-- [0.0 - 10.0]
+				distortion = 8.0,
+				-- [0.0 - 1.0]
+				fill_amount = 0.5,
+				-- [0.1 - 10.0]
+				mass = 1.4,
+				-- [0.5 - 8.0]
+				precision = 2.0,
+				-- [0.0 - 10.0]
+				speed = 3.7,
+				-- [0.0 - 5.0]
+				turbulence = 1.2,
+			},
 		},
 
 		glow = {
 			enabled = true,
+			-- [0 - 100]
 			range = 10,
+			-- [1 - 4]
 			render_power = 3,
 			color = colors.primary,
 			color_inactive = colors.on_surface,
+		},
+
+		wobble = {
+			enabled = true,
+			mesh = 12,
+			stiffness = 200,
+			damping = 12,
+			mass = 1,
+			intensity = 0.2,
+			value_epsilon = 0.25,
+			velocity_epsilon = 2,
 		},
 	},
 
 	animations = {
 		enabled = true,
+	},
+
+	render = {
+		-- Whether the color management pipeline should be enabled or not. Requires restart
+		cm_enabled = true,
+		-- Set fullscreen windows to HDR automatically if the monitor supports it. This is useful for games that support HDR.
+		cm_auto_hdr = 1,
+		-- Enables direct scanout. Direct scanout attempts to reduce lag when there
+		-- is only one fullscreen application on a screen (game). It is also
+		-- recommended to set this to false if the fullscreen application shows
+		-- graphical glitches.
+		-- 0 - disabled, 1 - enabled, 2 - auto (enabled with content type ‘game’)
+		direct_scanout = 2,
+	},
+
+	quirks = {
+		-- Report HDR mode as preferred
+		-- 0 = don't report, 1 = report as preferred, 2 = gamescope only
+		prefer_hdr = 1,
 	},
 })
 

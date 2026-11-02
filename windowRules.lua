@@ -38,6 +38,14 @@ hl.window_rule({
 })
 
 hl.window_rule({
+	name = "yazi_rule",
+	match = {
+		class = "^kitty-yazi$",
+	},
+	workspace = "3",
+})
+
+hl.window_rule({
 	name = "tmux_rule",
 	match = {
 		class = "foot",
@@ -48,7 +56,23 @@ hl.window_rule({
 hl.window_rule({
 	name = "neovim_rule",
 	match = {
-		class = "kitty",
+		class = "^kitty$",
+	},
+	workspace = "5",
+})
+
+hl.window_rule({
+	name = "outlook_rule",
+	match = {
+		class = "chrome-faolnafnngnfdaknnbpnkhgohbobgegn-Default",
+	},
+	workspace = "5",
+})
+
+hl.window_rule({
+	name = "gmail_rule",
+	match = {
+		class = "chrome-faolnafnngnfdaknnbpnkhgohbobgegn-Default",
 	},
 	workspace = "5",
 })
