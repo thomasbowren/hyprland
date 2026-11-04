@@ -109,7 +109,7 @@ hl.config({
 		-- Whether the color management pipeline should be enabled or not. Requires restart
 		cm_enabled = true,
 		-- Set fullscreen windows to HDR automatically if the monitor supports it. This is useful for games that support HDR.
-		cm_auto_hdr = 1,
+		cm_auto_hdr = 0,
 		-- Enables direct scanout. Direct scanout attempts to reduce lag when there
 		-- is only one fullscreen application on a screen (game). It is also
 		-- recommended to set this to false if the fullscreen application shows
@@ -121,7 +121,7 @@ hl.config({
 	quirks = {
 		-- Report HDR mode as preferred
 		-- 0 = don't report, 1 = report as preferred, 2 = gamescope only
-		prefer_hdr = 1,
+		prefer_hdr = 2,
 	},
 })
 
