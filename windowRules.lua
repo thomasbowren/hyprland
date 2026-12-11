@@ -28,103 +28,58 @@
 ---})
 ----- suppressMaximizeRule:set_enabled(false)
 ---
-----App-Specific Window-Rules----
-hl.window_rule({
-	name = "nemo_rule",
-	match = {
-		class = "nemo",
-	},
-	workspace = "3",
-})
+---- App-Specific Window Rules ----
+-- Workspace placement is slot-based, not a literal workspace id. Omarchy gives
+-- every monitor its own block of ten workspaces (laptop panel and external
+-- display get different id ranges), so `workspace = "8"` only ever matched one
+-- monitor. A window.open handler resolves "slot 8" to the focused monitor's own
+-- workspace via o.workspaces.workspace_id(). See hooks.lua for the same idea.
+local class_slots = {
+	["org.gnome.Nautilus"] = 3,
+	["io.github.lgse.Strata"] = 3,
+	["foot"] = 4,
+	["org.omarchy.nvim"] = 5,
+	["libreoffice-startcenter"] = 5,
+	["steam"] = 7,
+	["chromium"] = 8,
+	["chrome-kagjipnehcllifflbmgifjnokehhondf-Default"] = 8, -- WGU
+	["zen"] = 8,
+	-- ["librewolf"] = 8,
+	["chrome-youtube.com__-Default"] = 6,
+	["vlc"] = 6,
+	-- ["mpv"] = 6,
+	["cider"] = 9, -- tiled only; floating mini player is left alone
+	["omatunes"] = 9,
+	["chrome-pocketcasts.com__podcasts-Default"] = 9,
+}
 
-hl.window_rule({
-	name = "tmux_rule",
-	match = {
-		class = "foot",
-	},
-	workspace = "4",
-})
+hl.on("window.open", function(window)
+	local slot = window and class_slots[window.class or ""]
+	if not slot then
+		return
+	end
+	if window.class == "cider" and window.floating then
+		return
+	end
+	local monitor = hl.get_active_monitor() or window.monitor
+	if not monitor then
+		return
+	end
+	hl.dispatch(hl.dsp.window.move({
+		workspace = tostring(o.workspaces.workspace_id(monitor, slot)),
+		follow = true,
+		window = "address:" .. window.address,
+	}))
+end)
 
-hl.window_rule({
-	name = "neovim_rule",
-	match = {
-		class = "org.omarchy.nvim",
-	},
-	workspace = "5",
-})
-
-hl.window_rule({
-	name = "steam_rule",
-	match = {
-		class = "steam",
-	},
-	workspace = "7",
-})
-
-hl.window_rule({
-	name = "chromium_rule",
-	match = {
-		class = "chromium",
-	},
-	workspace = "8",
-})
-
-hl.window_rule({
-	name = "zen_rule",
-	match = {
-		class = "zen",
-	},
-	workspace = "8",
-})
-
-hl.window_rule({
-	name = "youtube_rule",
-	match = {
-		class = "chrome-youtube.com__-Default",
-	},
-	workspace = "6",
-})
-
-hl.window_rule({
-	name = "vlc_rule",
-	match = {
-		class = "vlc",
-	},
-	workspace = "6",
-})
-
--- hl.window_rule({
--- 	name = "mpv_rule",
--- 	match = {
--- 		class = "mpv",
--- 	},
--- 	workspace = "6",
--- })
-
+-- Cider opacity (placement is handled above)
 hl.window_rule({
 	name = "music_rule",
 	match = {
 		class = "cider",
 		float = false,
 	},
-	workspace = "9",
 	opacity = "1.0 override 0.7 override 0.7 override",
-})
-
-hl.window_rule({
-	name = "omatunes_rule",
-	match = {
-		class = "omatunes",
-	},
-	workspace = "9",
-})
-
-hl.window_rule({
-	name = "podcast_rule",
-	match = {
-		class = "chrome-pocketcasts.com__podcasts-Default",
-	},
-	workspace = "9",
 })
 
 -- hl.window_rule({
