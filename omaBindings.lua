@@ -1,6 +1,3 @@
--- Backup copy of ~/.config/hypr/bindings.lua (Omarchy user bindings, outside this repo).
--- Not loaded by hyprland.lua; restore with: cp omaBindings.lua ~/.config/hypr/bindings.lua
-
 -- Keep only your personal keybinding overrides here. Add new bindings or
 -- unbind defaults before replacing them.
 
