@@ -111,7 +111,7 @@ hl.bind(
 ---
 -- Set programs that you use
 local terminal = "ghostty"
-local fileManager = "yazi"
+local fileManager = "strata"
 local browser = "zen-browser"
 local editor = "nvim"
 local music_player = "sh.cider.Cider"
@@ -135,8 +135,10 @@ hl.bind(
 	{ description = "Private Browser" }
 )
 hl.bind(ctrlMod .. " + P", hl.dsp.exec_cmd("hyprpicker -a"), { description = "Color Picker" })
-hl.bind(shiftMod .. " + F", hl.dsp.exec_cmd(terminal .. " -e " .. fileManager), { description = "File Manager" })
-hl.bind(shiftMod .. " + N", hl.dsp.exec_cmd("kitty" .. " -e " .. editor), { description = "Default Editor" })
+-- hl.bind(shiftMod .. " + F", hl.dsp.exec_cmd(fileManager), { description = "File Manager" })
+-- hl.bind(altShiftMod .. " + F", hl.dsp.exec_cmd(terminal .. " -e " .. "yazi"), { description = "Terminal File Manager" })
+
+-- hl.bind(shiftMod .. " + N", hl.dsp.exec_cmd("kitty" .. " -e " .. editor), { description = "Default Editor" })
 hl.bind(ctrlMod .. " + L", hl.dsp.exec_cmd(AirDrop), { description = "AirDrop Alternative" })
 hl.bind(shiftMod .. " + M", hl.dsp.exec_cmd(music_player), { description = "Music Player" })
 hl.bind(shiftMod .. " + T", hl.dsp.exec_cmd(terminal .. " -e " .. "btop"), { description = "Resource Monitor" })
@@ -154,7 +156,7 @@ hl.bind(shiftMod .. " + E", hl.dsp.exec_cmd("chromium" .. email), { description 
 -- 	{ description = "Web video streaming service" }
 -- )
 hl.bind(shiftMod .. " + P", hl.dsp.exec_cmd("omarchy-launch-webapp https://pocketcasts.com/podcasts"), { description = "Podcasts" })
--- hl.bind(shiftMod .. " + W", hl.dsp.exec_cmd(webapp .. "WGU"), { description = "WGU Student Portal" })
+hl.bind(shiftMod .. " + W", hl.dsp.exec_cmd(webapp .. "chrome-kagjipnehcllifflbmgifjnokehhondf-Default"), { description = "WGU Student Portal" })
 
 -- rofi
 -- hl.bind(shiftMod .. " + SPACE", hl.dsp.exec_cmd(runner), { description = "Run system commands from launcher" })
