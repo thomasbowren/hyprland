@@ -24,6 +24,18 @@ local function theme_border_color()
 	return value or fallback
 end
 local border_color = theme_border_color()
+-- Current Omarchy theme's darker_background as the shadow color (keeps the same ee alpha).
+local function theme_shadow_color()
+	local fallback = 0xee1a1a1a
+	local f = io.open(os.getenv("HOME") .. "/.local/state/omarchy/current/theme/colors.toml", "r")
+	if not f then return fallback end
+	local src = f:read("*a")
+	f:close()
+	local hex = src:match('darker_background%s*=%s*"#(%x%x%x%x%x%x)"')
+	if not hex then return fallback end
+	return "rgba(" .. hex .. "ee)"
+end
+local shadow_color = theme_shadow_color()
 ---
 ----- Refer to https://wiki.hypr.land/Configuring/Basics/$$Variables/
 hl.config({
@@ -55,12 +67,12 @@ decoration = {
 ---		active_opacity = 1.0,
 ---		inactive_opacity = 0.9,
 ---
----		shadow = {
----			enabled = true,
----			range = 4,
----			render_power = 3,
----			color = 0xee1a1a1a,
----		},
+  shadow = {
+    enabled = true,
+    range = 4,
+    render_power = 3,
+    color = shadow_color,
+  },
 ---
 ---		blur = {
 ---			enabled = true,
