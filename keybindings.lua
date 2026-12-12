@@ -134,7 +134,10 @@ hl.bind(
 	hl.dsp.exec_cmd(browser .. " --private-window https://duckduckgo.com"),
 	{ description = "Private Browser" }
 )
+hl.bind("SUPER + SHIFT + O", hl.dsp.exec_cmd("libreoffice"), { description = "LibreOffice" })
 hl.bind(ctrlMod .. " + P", hl.dsp.exec_cmd("hyprpicker -a"), { description = "Color Picker" })
+-- Omarchy's 1Password bind (dropped with omarchy_preinstalled_bindings = false); launches it, or its installer when missing
+o.bind(shiftMod .. " + " .. require("default.hypr.keyboard").key("SLASH"), "Passwords", { omarchy = "1password" })
 -- hl.bind(shiftMod .. " + F", hl.dsp.exec_cmd(fileManager), { description = "File Manager" })
 -- hl.bind(altShiftMod .. " + F", hl.dsp.exec_cmd(terminal .. " -e " .. "yazi"), { description = "Terminal File Manager" })
 

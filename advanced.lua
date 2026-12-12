@@ -87,22 +87,23 @@ local function layout_bind(bind_table)
 	end
 end
 
-hl.bind(
-	shiftMod .. " + slash",
-	layout_bind({
-		scrolling = hl.dsp.layout("swapcol l"), -- Scrolling: swap column with left one
-		dwindle = hl.dsp.layout("swapsplit"), -- Dwindle: swap window split
-		monocle = hl.dsp.layout("cycleprev"), -- Monocle and master: cycle prev window
-		master = hl.dsp.layout("cycleprev"),
-	})
-)
+-- Disabled on Omarchy: SUPER+ALT+/ cycles the workspace layout and SUPER+ALT+\ cycles it back (bindings.lua).
+-- hl.bind(
+-- 	altMod .. " + backslash",
+-- 	layout_bind({
+-- 		scrolling = hl.dsp.layout("swapcol l"), -- Scrolling: swap column with left one
+-- 		dwindle = hl.dsp.layout("swapsplit"), -- Dwindle: swap window split
+-- 		monocle = hl.dsp.layout("cycleprev"), -- Monocle and master: cycle prev window
+-- 		master = hl.dsp.layout("cycleprev"),
+-- 	})
+-- )
 
-hl.bind(
-	mainMod .. " + slash",
-	layout_bind({
-		scrolling = hl.dsp.layout("swapcol r"), -- Scrolling: swap column with right one
-		dwindle = hl.dsp.layout("togglesplit"), -- Dwindle: toggle window split
-		monocle = hl.dsp.layout("cyclenext"), -- Monocle and master: cycle next window
-		master = hl.dsp.layout("cyclenext"),
-	})
-)
+-- hl.bind(
+-- 	altMod .. " + slash",
+-- 	layout_bind({
+-- 		scrolling = hl.dsp.layout("swapcol r"), -- Scrolling: swap column with right one
+-- 		dwindle = hl.dsp.layout("togglesplit"), -- Dwindle: toggle window split
+-- 		monocle = hl.dsp.layout("cyclenext"), -- Monocle and master: cycle next window
+-- 		master = hl.dsp.layout("cyclenext"),
+-- 	})
+-- )
