@@ -40,6 +40,9 @@ hl.bind(altMod .. " + L", function()
 	else
 		hl.workspace_rule({ workspace = tostring(workspace.id), layout = next_layout })
 	end
+
+	-- Titlecase and NotifyWorkspace are defined in hooks.lua
+	NotifyWorkspace(Titlecase(next_layout) .. " Layout Active")
 end)
 
 -- Bind to use cursor zoom like a glass magnifier
@@ -70,7 +73,8 @@ hl.bind("SUPER + KP_SUBTRACT", function()
 	zoom(-0.5)
 end)
 
--- Bind to different actions to same keybindings based on current layout modelocal function layout_bind(bind_table)
+-- Bind different actions to same keybindings based on current layout mode
+-- Local function layout_bind(bind_table)
 local function layout_bind(bind_table)
 	return function()
 		local workspace = hl.get_active_special_workspace() or hl.get_active_workspace()

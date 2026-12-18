@@ -11,14 +11,54 @@ function Titlecase(str)
 	return result:sub(1, -2) -- Remove the trailing space
 end
 
+-- Return a notify function that replaces its own previous notification so quick changes don't stack them
+local function replacing_notifier()
+	local previous
+
+	return function(text)
+		if previous and previous:is_alive() then
+			previous:dismiss()
+		end
+
+		previous = hl.notification.create({ text = text, timeout = 5000, icon = "ok" })
+	end
+end
+
+local notify_submap = replacing_notifier()
+
 -- Create notification when submap is changed
 hl.on("keybinds.submap", function(s)
 	if s == "" then
-		hl.notification.create({ text = "Universal Keybinds Active", timeout = 5000, icon = "ok" })
+		notify_submap("Universal Keybinds Active")
 	else
-		hl.notification.create({ text = Titlecase(s) .. " Submap Active", timeout = 5000, icon = "ok" })
+		notify_submap(Titlecase(s) .. " Submap Active")
 	end
 end)
+
+-- Shared by workspace and layout notifications; global so advanced.lua can use it for layout changes
+NotifyWorkspace = replacing_notifier()
+
+-- Create notification when the visible workspace changes, showing its name and layout
+-- Uses the same workspace lookup as layout_bind in advanced.lua: an open special workspace takes priority
+local function notify_workspace()
+	local workspace = hl.get_active_special_workspace() or hl.get_active_workspace()
+
+	if not workspace then
+		return
+	end
+
+	local label
+	if workspace.special then
+		label = Titlecase((workspace.name:gsub("^special:", ""))) .. " Special Workspace"
+	else
+		label = "Workspace " .. workspace.name
+	end
+
+	NotifyWorkspace(label .. " Active (" .. Titlecase(workspace.tiled_layout) .. ")")
+end
+
+hl.on("workspace.active", notify_workspace)
+hl.on("workspace.special_active", notify_workspace) -- Fires on both open and close
 
 -- Create Lua handler for workspace changes
 --
