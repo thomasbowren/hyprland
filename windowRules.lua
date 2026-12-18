@@ -38,9 +38,41 @@ hl.window_rule({
 })
 
 hl.window_rule({
+	name = "cosmic_files_rule",
+	match = {
+		class = "com.system76.CosmicFiles",
+	},
+	workspace = "3",
+})
+
+hl.window_rule({
 	name = "yazi_rule",
 	match = {
 		class = "^kitty-yazi$",
+	},
+	workspace = "3",
+})
+
+hl.window_rule({
+	name = "strata_rule",
+	match = {
+		class = "io.github.lgse.Strata",
+	},
+	workspace = "3",
+})
+
+hl.window_rule({
+	name = "google_drive_rule",
+	match = {
+		class = "chrome-aghbiahbpaijignceidepookljebhfak-Default",
+	},
+	workspace = "3",
+})
+
+hl.window_rule({
+	name = "iCloud_drive_rule",
+	match = {
+		class = "chrome-www.icloud.com__-Default",
 	},
 	workspace = "3",
 })
@@ -73,6 +105,22 @@ hl.window_rule({
 	name = "gmail_rule",
 	match = {
 		class = "chrome-faolnafnngnfdaknnbpnkhgohbobgegn-Default",
+	},
+	workspace = "5",
+})
+
+hl.window_rule({
+	name = "libreOffice_rule",
+	match = {
+		class = "libreoffice-startcenter",
+	},
+	workspace = "5",
+})
+
+hl.window_rule({
+	name = "calc_rule",
+	match = {
+		class = "libreoffice-calc",
 	},
 	workspace = "5",
 })
@@ -213,4 +261,15 @@ hl.window_rule({
 		tag = "floating_window*",
 	},
 	float = true,
+})
+
+-- Floating, centered window for pkg-install (SUPER+SHIFT+I)
+hl.window_rule({
+	name = "pkg_install_rule",
+	match = {
+		class = "^pkg-install$",
+	},
+	float = true,
+	size = "monitor_w*0.6 monitor_h*0.7",
+	center = true,
 })

@@ -1,7 +1,7 @@
 -----------------------
 ---- LOOK AND FEEL ----
 -----------------------
----
+
 local colors = require("noctalia").colors
 -- Set xwayland apps to use their preferred resolution (e.g. steam)
 hl.config({
@@ -115,7 +115,7 @@ hl.config({
 		-- recommended to set this to false if the fullscreen application shows
 		-- graphical glitches.
 		-- 0 - disabled, 1 - enabled, 2 - auto (enabled with content type ‘game’)
-		direct_scanout = 2,
+		direct_scanout = 0,
 	},
 
 	quirks = {

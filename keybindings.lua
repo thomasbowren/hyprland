@@ -120,6 +120,7 @@ local terminal = "ghostty"
 local fileManager = "yazi"
 local browser = "zen-browser"
 local editor = "nvim"
+local office_suite = "libreoffice"
 local music_player = "sh.cider.Cider"
 local runner = "rofi -show run"
 local AirDrop = "localsend"
@@ -155,6 +156,7 @@ hl.bind(shiftMod .. " + N", hl.dsp.exec_cmd("kitty" .. " -e " .. editor), { desc
 hl.bind(ctrlMod .. " + L", hl.dsp.exec_cmd(AirDrop), { description = "AirDrop Alternative" })
 hl.bind(shiftMod .. " + M", hl.dsp.exec_cmd(music_player), { description = "Music Player" })
 hl.bind(shiftMod .. " + T", hl.dsp.exec_cmd(terminal .. " -e " .. "btop"), { description = "Resource Monitor" })
+hl.bind(shiftMod .. " + O", hl.dsp.exec_cmd(office_suite), { description = "Office Suite" })
 
 -- Webapps
 hl.bind(shiftMod .. " + E", hl.dsp.exec_cmd("chromium" .. email), { description = "Email" })
@@ -189,4 +191,16 @@ hl.bind(
 	mainMod .. " + F1",
 	hl.dsp.exec_cmd("/home/Thomas/.config/hypr/scripts/keybind-cheatsheet-rofi.sh"),
 	{ description = "Show keybinding cheatsheet" }
+)
+
+-- Fuzzy package installer (Omarchy-style), see ~/.local/bin/pkg-install
+hl.bind(
+	shiftMod .. " + I",
+	hl.dsp.exec_cmd("kitty --class pkg-install -e env PKG_INSTALL_PAUSE=1 /home/Thomas/.local/bin/pkg-install"),
+	{ description = "Install packages (fuzzy finder)" }
+)
+hl.bind(
+	altMod .. " + I",
+	hl.dsp.exec_cmd("kitty --class pkg-install -e env PKG_INSTALL_PAUSE=1 /home/Thomas/.local/bin/pkg-install --aur"),
+	{ description = "Install AUR packages (fuzzy finder)" }
 )
