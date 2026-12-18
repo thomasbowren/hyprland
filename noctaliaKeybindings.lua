@@ -109,7 +109,7 @@ hl.bind("XF86AudioStop", hl.dsp.exec_cmd(ipc .. " media stop"), { description = 
 hl.bind(
 	shiftMod .. " + CTRL + W",
 	hl.dsp.exec_cmd(ipc .. " wifi-toggle"),
-	{ description = "Set background to a random wallpaper from current theme" }
+	{ description = "Toggle Wi-Fi" }
 )
 -- Window switcher
 hl.bind("ALT + TAB", hl.dsp.exec_cmd(ipc .. " window-switcher"), { description = "ALT-TAB Style window-switching" })
@@ -132,8 +132,32 @@ hl.bind(
 )
 
 -- Wallpaper
+-- Theme selector: pick a folder from ~/Pictures/Wallpapers in Noctalia's launcher (keyboard-only)
 hl.bind(
-	shiftMod .. " + CTRL + SPACE",
+	ctrlShiftMod .. " + SPACE",
+	hl.dsp.exec_cmd("/home/Thomas/.config/hypr/scripts/noctalia-wallpaper-theme.sh"),
+	{ description = "Wallpaper theme selector" }
+)
+hl.bind(
+	shiftMod .. " + ALT + SPACE",
 	hl.dsp.exec_cmd(ipc .. " wallpaper-random"),
 	{ description = "Set background to a random wallpaper from current theme" }
+)
+
+-- Palette source selectors: pick a palette in Noctalia's launcher (keyboard-only)
+local palette = "/home/Thomas/.config/hypr/scripts/noctalia-palette.sh"
+hl.bind(
+	ctrlShiftMod .. " + P",
+	hl.dsp.exec_cmd(palette .. " builtin"),
+	{ description = "Built-in palette selector" }
+)
+hl.bind(
+	ctrlMod .. " + ALT + P",
+	hl.dsp.exec_cmd(palette .. " community"),
+	{ description = "Community palette selector" }
+)
+hl.bind(
+	altMod .. " + P",
+	hl.dsp.exec_cmd(palette .. " wallpaper"),
+	{ description = "Wallpaper palette selector" }
 )
